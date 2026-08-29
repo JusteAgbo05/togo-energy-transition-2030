@@ -492,6 +492,7 @@ elif menu == "  Climat & Météo":
     st.success(" **Gisement Solaire Exceptionnel :** Les régions du Nord (Savanes, Kara) enregistrent des maximales moyennes > 34°C et une irradiation > 5.2 kWh/m²/jour, optimale pour les mini-réseaux et le pompage solaire agricole.")
 
 
+
 # 6. PAGE : FORÊTS
 
 elif menu == "  Forêts":
@@ -517,8 +518,7 @@ elif menu == "  Forêts":
         df_map = df_map[df_map['etab_nom'].str.contains(search_query, case=False, na=False) | 
                         df_map['prefecture_nom_bdd'].str.contains(search_query, case=False, na=False)]
         
-    # Carte OpenStreetMap sans filigrane
-   map_func = getattr(px, 'scatter_map', getattr(px, 'scatter_mapbox', None))
+    map_func = getattr(px, 'scatter_map', getattr(px, 'scatter_mapbox', None))
     style_kw = {'map_style': 'open-street-map'} if hasattr(px, 'scatter_map') else {'mapbox_style': 'open-street-map'}
     fig_map = map_func(
         df_map,
@@ -536,9 +536,8 @@ elif menu == "  Forêts":
     fig_map.update_layout(height=520, margin={"r":0,"t":40,"l":0,"b":0})
     st.plotly_chart(fig_map, use_container_width=True)
     
-    st.subheader(" Liste Détaillée des Réserves et Forêts Sélectionnées")
+    st.subheader("📋 Liste Détaillée des Réserves et Forêts Sélectionnées")
     st.dataframe(df_map[['etab_nom', 'region_nom_bdd', 'prefecture_nom_bdd', 'commune_nom_bdd', 'etab_creation_date', 'centroid_lat', 'centroid_lon']], use_container_width=True)
-
 
 # 7. PAGE : RECOMMANDATIONS & SIMULATEUR
 
