@@ -518,7 +518,9 @@ elif menu == "  Forêts":
                         df_map['prefecture_nom_bdd'].str.contains(search_query, case=False, na=False)]
         
     # Carte OpenStreetMap sans filigrane
-    fig_map = px.scatter_mapbox(
+   map_func = getattr(px, 'scatter_map', getattr(px, 'scatter_mapbox', None))
+    style_kw = {'map_style': 'open-street-map'} if hasattr(px, 'scatter_map') else {'mapbox_style': 'open-street-map'}
+    fig_map = map_func(
         df_map,
         lat="centroid_lat",
         lon="centroid_lon",
@@ -527,8 +529,8 @@ elif menu == "  Forêts":
         color="region_nom_bdd",
         zoom=6.5,
         center={"lat": 8.6, "lon": 1.1},
-        mapbox_style="open-street-map",
-        title=f"Aires protégées affichées : {len(df_map)} / 53"
+        title=f"Aires protégées affichées : {len(df_map)} / 53",
+        **style_kw
     )
     fig_map.update_traces(marker=dict(size=13, opacity=0.9))
     fig_map.update_layout(height=520, margin={"r":0,"t":40,"l":0,"b":0})
